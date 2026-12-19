@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Governance &amp; ethics — How our AI tutoring model works</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232e7d52'/%3E%3Crect x='5' y='6' width='22' height='5' fill='%23ffffff'/%3E%3Crect x='5' y='13.5' width='22' height='5' fill='%23ffffff'/%3E%3Crect x='5' y='21' width='22' height='5' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #f3f4f3;
+      font-family: Calibri, Arial, Helvetica, sans-serif;
+      color: #1f2933;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Fixed 16:9 slide canvas, scaled cleanly for smaller screens */
+    .slide {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      background: #ffffff;
+      border: 1px solid #d9dedb;
+      padding: 3.6% 5.5% 3.8% 5.5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-title {
+      font-size: clamp(16px, 2vw, 25px);
+      font-weight: 700;
+      color: #1f2933;
+      letter-spacing: 0;
+      margin-bottom: 1.2%;
+      text-align: left;
+    }
+
+    /* Main thin-outlined green rectangle (no rounded corners) */
+    .main-frame {
+      border: 1.5px solid #2e7d52;
+      background: #ffffff;
+      padding: 2.2% 3.2%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .layer-box {
+      border: 1px solid #8a9992;
+      background: #ffffff;
+      padding: 1.35% 2%;
+      text-align: left;
+    }
+
+    .layer-name {
+      font-size: clamp(12px, 1.35vw, 17px);
+      font-weight: 700;
+      color: #1f2933;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .layer-desc {
+      font-size: clamp(11px, 1.15vw, 14.5px);
+      font-weight: 400;
+      color: #3d4852;
+      line-height: 1.3;
+    }
+
+    .arrow-down {
+      text-align: center;
+      font-size: clamp(12px, 1.3vw, 16px);
+      line-height: 1.15;
+      color: #4a5568;
+      user-select: none;
+      padding: 0.25% 0;
+    }
+
+    /* Single simple line of controls under the frame */
+    .controls-line {
+      font-size: clamp(10.5px, 1.05vw, 13.5px);
+      color: #3d4852;
+      text-align: center;
+      margin-top: 1.1%;
+      margin-bottom: 0.3%;
+      line-height: 1.35;
+    }
+
+    .controls-line strong {
+      font-weight: 700;
+      color: #1f2933;
+    }
+
+    /* Three small arrows from the frame down to the three boxes */
+    .bottom-arrows {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.4%;
+      margin-bottom: 0.4%;
+    }
+
+    .bottom-arrows .arrow-down {
+      padding: 0;
+      line-height: 1;
+    }
+
+    /* Three solid-colour boxes side by side */
+    .outcomes-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.4%;
+    }
+
+    .outcome-box {
+      padding: 2.2% 3.5%;
+      color: #ffffff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .outcome-env {
+      background: #2e7d52;
+    }
+
+    .outcome-soc {
+      background: #4a7091;
+    }
+
+    .outcome-org {
+      background: #1b3650;
+    }
+
+    .outcome-title {
+      font-size: clamp(12px, 1.35vw, 17px);
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .outcome-lines {
+      list-style: none;
+      font-size: clamp(10.5px, 1.1vw, 14px);
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .slide {
+        border: none;
+        max-width: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="slide" aria-label="How our AI tutoring model works diagram">
+    <h1 class="slide-title">Governance &amp; ethics</h1>
+
+    <section class="main-frame" aria-label="Four model layers">
+      <div class="layer-box">
+        <div class="layer-name">Access</div>
+        <div class="layer-desc">works on low bandwidth · offline packs · accessible for all · devices loaned</div>
+      </div>
+
+      <div class="arrow-down" aria-hidden="true">↓</div>
+
+      <div class="layer-box">
+        <div class="layer-name">Right-sized AI tutoring</div>
+        <div class="layer-desc">course-scoped answers · small model first · tutor when needed</div>
+      </div>
+
+      <div class="arrow-down" aria-hidden="true">↓</div>
+
+      <div class="layer-box">
+        <div class="layer-name">Green scheduling</div>
+        <div class="layer-desc">run heavy jobs when the grid is clean · reuse cached answers · track CO2e</div>
+      </div>
+
+      <div class="arrow-down" aria-hidden="true">↓</div>
+
+      <div class="layer-box">
+        <div class="layer-name">Circular hardware</div>
+        <div class="layer-desc">4-6 year life · refurbished loans · take-back at end of life</div>
+      </div>
+    </section>
+
+    <p class="controls-line">
+      <strong>Checked by:</strong> bias audits · privacy checks · human in the loop · public carbon report · exit clause · model docs
+    </p>
+
+    <div class="bottom-arrows" aria-hidden="true">
+      <div class="arrow-down">↓</div>
+      <div class="arrow-down">↓</div>
+      <div class="arrow-down">↓</div>
+    </div>
+
+    <section class="outcomes-row" aria-label="Outcomes">
+      <div class="outcome-box outcome-env">
+        <h2 class="outcome-title">Environmental</h2>
+        <ul class="outcome-lines">
+          <li>energy per student</li>
+          <li>CO2e per 1,000 answers</li>
+          <li>longer device life</li>
+        </ul>
+      </div>
+
+      <div class="outcome-box outcome-soc">
+        <h2 class="outcome-title">Social</h2>
+        <ul class="outcome-lines">
+          <li>low-bandwidth access</li>
+          <li>loaned devices</li>
+          <li>advice you can trace</li>
+        </ul>
+      </div>
+
+      <div class="outcome-box outcome-org">
+        <h2 class="outcome-title">Organisational</h2>
+        <ul class="outcome-lines">
+          <li>cost per student</li>
+          <li>tutor hours saved</li>
+          <li>students stay in the course</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
